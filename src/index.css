@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-mystic-950: #0a0508;
+  --color-mystic-900: #120a12;
+  --color-mystic-800: #1a0f1a;
+  --color-mystic-700: #251525;
+  --color-accent-primary: #ff4b6b; /* Tinder Pink */
+  --color-accent-secondary: #ff8a5c; /* Tinder Orange */
+  --color-accent-glow: #ff2d55;
+}
+
+:root {
+  background-color: #0a0508;
+  color: #f8fafc;
+}
+
+html.light {
+  filter: invert(1) hue-rotate(180deg);
+  background-color: #fafaf7;
+}
+
+html.light img, 
+html.light video,
+html.light .no-invert {
+  filter: invert(1) hue-rotate(180deg);
+}
+
+body {
+  @apply font-sans antialiased bg-mystic-950 text-slate-300 selection:bg-accent-primary/30 selection:text-accent-primary;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display text-white tracking-tight;
+}
+
+.glass-card {
+  @apply bg-mystic-900/50 backdrop-blur-xl border border-white/5 rounded-3xl shadow-2xl;
+}
+
+.accent-gradient {
+  @apply bg-gradient-to-br from-accent-primary to-accent-secondary;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-accent-primary via-rose-400 to-accent-secondary;
+}
+
+.mystic-gradient {
+  @apply bg-gradient-to-br from-mystic-900 via-mystic-950 to-mystic-900;
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px rgba(255, 75, 107, 0.15);
+}
+
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    to bottom right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: rotate(45deg);
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%) rotate(45deg); }
+  100% { transform: translateX(100%) rotate(45deg); }
+}
+
+.mystic-border {
+  @apply border border-white/5 hover:border-accent-primary/30 transition-all duration-500;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.markdown-body h1 { @apply text-3xl font-bold mb-6 text-white; }
+.markdown-body h2 { @apply text-2xl font-bold mt-8 mb-4 text-accent-primary; }
+.markdown-body h3 { @apply text-xl font-bold mt-6 mb-3 text-slate-200; }
+.markdown-body p { @apply mb-4 leading-relaxed text-slate-400; }
+.markdown-body ul { @apply list-disc pl-6 mb-6 space-y-2 text-slate-400; }
+.markdown-body li { @apply leading-relaxed; }
+.markdown-body strong { @apply text-accent-primary font-semibold; }
+.markdown-body blockquote { @apply border-l-4 border-accent-primary/50 pl-4 italic my-6 text-slate-500; }
+
+/* Custom prose-accent for GuidePage */
+.prose-accent h2 { @apply text-accent-primary; }
+.prose-accent strong { @apply text-accent-primary; }
+.prose-accent a { @apply text-accent-primary hover:text-accent-secondary; }
+.prose-accent ul li::marker { @apply text-accent-primary; }
+
